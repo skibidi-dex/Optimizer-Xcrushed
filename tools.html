@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Optimizer No-Root</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Game Optimizer</h1>
+      <p>Rekomendasi setting game & HP tanpa root</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Profil Perangkat</h2>
+      <label>Kelas HP:</label>
+      <select id="deviceClass">
+        <option value="low">Low-End (RAM ≤ 3GB)</option>
+        <option value="mid" selected>Mid-End (RAM 4–6GB)</option>
+        <option value="high">High-End (RAM 8GB+)</option>
+      </select>
+      <label style="margin-top:12px;">Chipset:</label>
+      <select id="chipset">
+        <option value="snapdragon">Snapdragon</option>
+        <option value="dimensity">MediaTek Dimensity</option>
+        <option value="helio">MediaTek Helio</option>
+        <option value="exynos">Exynos</option>
+        <option value="kirin">Kirin</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2>2. Target Game</h2>
+      <select id="gameTarget">
+        <option value="freefire">Free Fire</option>
+        <option value="pubgm">PUBG Mobile</option>
+        <option value="mlbb">Mobile Legends</option>
+        <option value="codm">Call of Duty Mobile</option>
+        <option value="genshin">Genshin Impact</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2>3. Prioritas</h2>
+      <select id="priority">
+        <option value="fps">FPS / Respons Cepat</option>
+        <option value="balanced" selected>Seimbang</option>
+        <option value="graphics">Grafis Maksimal</option>
+      </select>
+    </section>
+
+    <button id="generateBtn">Generate Optimasi</button>
+
+    <section id="result" class="card result hidden">
+      <h2>Rekomendasi Pengaturan</h2>
+      <div id="resultContent"></div>
+      <button id="copyBtn" class="copy-btn">📋 Copy Rekomendasi</button>
+    </section>
+
+    <section class="card">
+      <h2>Checklist Developer Options (No-Root)</h2>
+      <ul class="checklist">
+        <li>✔️ Window animation scale → 0.5x</li>
+        <li>✔️ Transition animation scale → 0.5x</li>
+        <li>✔️ Animator duration scale → 0.5x</li>
+        <li>✔️ Force GPU rendering → ON</li>
+        <li>✔️ Force 4x MSAA → ON (khusus GPU kuat)</li>
+        <li>✔️ Background process limit → 2 / 3 process</li>
+        <li>✔️ Don't keep activities → OFF</li>
+      </ul>
+      <p class="note">Aktifkan Developer Options: Settings → About Phone → tap Build Number 7x.</p>
+    </section>
+
+    <section class="card">
+      <h2>Aplikasi Pendukung No-Root</h2>
+      <ul class="checklist">
+        <li>🔹 Shizuku (akses ADB tanpa PC)</li>
+        <li>🔹 Game Turbo / Game Mode bawaan HP</li>
+        <li>🔹 SD Maid (bersih cache)</li>
+        <li>🔹 Greenify (hemat RAM)</li>
+        <li>🔹 Game Booster (mode performa)</li>
+      </ul>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
