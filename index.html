@@ -1,491 +1,808 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XCRUSHED TOOLS</title>
-<style>
-  :root {
-    --bg: #05060a;
-    --panel: #0b0d14;
-    --red: #ff1e3c;
-    --blue: #00c8ff;
-    --red-glow: rgba(255, 30, 60, 0.55);
-    --blue-glow: rgba(0, 200, 255, 0.55);
-    --text: #e8f4ff;
-    --muted: #6b7a90;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Overclock — System Optimizer</title>
+  <style>
+    :root {
+      --ink: #eef5f8;
+      --muted: #7f969e;
+      --cyan: #66e9de;
+      --lime: #c7ff6b;
+      --orange: #ff9e62;
+      --red: #ff657a;
+      --panel: rgba(10, 21, 25, 0.94);
+      --line: rgba(166, 209, 213, 0.13);
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
-  body {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: radial-gradient(circle at 20% 0%, #0d1524 0%, var(--bg) 55%);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 18px 14px 40px;
-    overflow-x: hidden;
-  }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(69, 117, 113, 0.14), transparent 28rem),
+        linear-gradient(rgba(128, 159, 160, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(128, 159, 160, 0.025) 1px, transparent 1px),
+        #071014;
+      background-size: auto, 36px 36px, 36px 36px, auto;
+    }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(circle at 85% 15%, rgba(255,30,60,.16), transparent 45%),
-      radial-gradient(circle at 10% 80%, rgba(0,200,255,.16), transparent 50%);
-    pointer-events: none;
-    z-index: 0;
-  }
+    button { font: inherit; }
 
-  .wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 460px;
-    margin: 0 auto;
-  }
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 26px 0 34px;
+    }
 
-  .title {
-    text-align: center;
-    margin-bottom: 18px;
-  }
+    .topbar {
+      height: 70px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0 18px;
+      background: rgba(7, 16, 20, 0.82);
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.22);
+    }
 
-  .title h1 {
-    font-size: 22px;
-    letter-spacing: 2.5px;
-    font-weight: 800;
-    background: linear-gradient(90deg, var(--red), var(--blue));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 0 22px rgba(255,30,60,.35);
-  }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-  .title p {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 1.8px;
-    margin-top: 4px;
-    text-transform: uppercase;
-  }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--cyan);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-weight: 900;
+      box-shadow: inset 0 0 18px rgba(102, 233, 222, 0.08);
+    }
 
-  .panel {
-    background: linear-gradient(180deg, #0c111b, #080b12);
-    border: 1px solid rgba(0, 200, 255, 0.22);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 14px;
-    box-shadow:
-      0 0 18px rgba(0,200,255,.08),
-      inset 0 0 22px rgba(0,200,255,.04);
-  }
+    .brand-name {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
 
-  .panel.red {
-    border-color: rgba(255, 30, 60, 0.32);
-    box-shadow:
-      0 0 18px rgba(255,30,60,.12),
-      inset 0 0 22px rgba(255,30,60,.05);
-  }
+    .brand-sub {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+    }
 
-  .row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 4px;
-    border-bottom: 1px solid rgba(255,255,255,.05);
-  }
+    .timer {
+      min-width: 116px;
+      text-align: center;
+    }
 
-  .row:last-child { border-bottom: none; }
+    .timer-label {
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: 0.22em;
+    }
 
-  .label {
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: .6px;
-  }
+    .timer-value {
+      margin-top: 3px;
+      font-family: "Courier New", monospace;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
 
-  .label small {
-    display: block;
-    font-size: 10px;
-    color: var(--muted);
-    font-weight: 400;
-    letter-spacing: .3px;
-    margin-top: 2px;
-  }
+    .rank {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-  .switch {
-    position: relative;
-    width: 58px;
-    height: 28px;
-    flex: 0 0 auto;
-  }
+    .rank-copy { text-align: right; }
 
-  .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
+    .rank-label {
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: 0.18em;
+    }
 
-  .slider {
-    position: absolute;
-    cursor: pointer;
-    inset: 0;
-    background: #131a26;
-    border: 1px solid #2a3648;
-    border-radius: 999px;
-    transition: .25s;
-  }
+    .rank-score {
+      margin-top: 3px;
+      color: var(--lime);
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      font-weight: 800;
+    }
 
-  .slider::before {
-    content: "";
-    position: absolute;
-    height: 20px;
-    width: 20px;
-    left: 3px;
-    top: 3px;
-    background: #3a4759;
-    border-radius: 50%;
-    transition: .25s;
-  }
+    .rank-level {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid var(--lime);
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(199, 255, 107, 0.12);
+    }
 
-  .switch input:checked + .slider {
-    background: linear-gradient(90deg, rgba(255,30,60,.35), rgba(0,200,255,.35));
-    border-color: var(--blue);
-    box-shadow: 0 0 14px var(--blue-glow), 0 0 6px var(--red-glow);
-  }
+    .game {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 12px;
+      margin-top: 12px;
+    }
 
-  .switch input:checked + .slider::before {
-    transform: translateX(30px);
-    background: linear-gradient(135deg, var(--red), var(--blue));
-    box-shadow: 0 0 10px var(--blue-glow);
-  }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+    }
 
-  .graph-box {
-    position: relative;
-    height: 190px;
-    background: #04070d;
-    border: 1px solid rgba(0,200,255,.18);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-top: 6px;
-  }
+    .side { padding: 16px; }
 
-  .graph-box::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(rgba(0,200,255,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,30,60,.05) 1px, transparent 1px);
-    background-size: 100% 38px, 38px 100%;
-    pointer-events: none;
-  }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
 
-  canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 9px var(--lime);
+    }
 
-  .fps-readout {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-top: 10px;
-    font-family: 'Courier New', monospace;
-  }
+    .metric {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
 
-  .fps-readout .num {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--blue);
-    text-shadow: 0 0 14px var(--blue-glow);
-  }
+    .metric:first-of-type { border-top: 0; }
 
-  .fps-readout .peak {
-    font-size: 12px;
-    color: var(--red);
-    text-shadow: 0 0 10px var(--red-glow);
-  }
+    .metric-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
 
-  .footer {
-    text-align: center;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 1px;
-    margin-top: 16px;
-  }
-</style>
+    .metric-name {
+      color: #b8c7c8;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .metric-value {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .track {
+      height: 5px;
+      border-radius: 99px;
+      background: #152226;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 50%;
+      border-radius: inherit;
+      background: var(--cyan);
+      box-shadow: 0 0 12px currentColor;
+      transition: width 400ms ease, background 300ms ease;
+    }
+
+    .fill.warning { background: var(--orange); }
+    .fill.danger { background: var(--red); }
+
+    .core-panel {
+      min-height: 520px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .core-header {
+      height: 58px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .core-title {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+
+    .core-status {
+      color: var(--lime);
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+    }
+
+    .board {
+      flex: 1;
+      position: relative;
+      min-height: 460px;
+      background:
+        radial-gradient(circle at center, rgba(102, 233, 222, 0.06), transparent 12rem),
+        linear-gradient(rgba(102, 233, 222, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(102, 233, 222, 0.045) 1px, transparent 1px);
+      background-size: auto, 26px 26px, 26px 26px;
+    }
+
+    .board::before,
+    .board::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .board::before {
+      width: 310px;
+      height: 310px;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(102, 233, 222, 0.09);
+      border-radius: 50%;
+      box-shadow: 0 0 0 54px rgba(102, 233, 222, 0.018), 0 0 0 55px rgba(102, 233, 222, 0.055);
+    }
+
+    .board::after {
+      inset: 0;
+      background: linear-gradient(90deg, transparent 49.85%, rgba(102,233,222,.08) 50%, transparent 50.15%);
+    }
+
+    .node {
+      position: absolute;
+      z-index: 2;
+      width: 116px;
+      height: 116px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(102, 233, 222, 0.24);
+      border-radius: 50%;
+      background: radial-gradient(circle, #14262a 0 28%, #0b171b 29% 48%, rgba(7,16,20,.95) 49%);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .node:hover {
+      transform: translate(-50%, -50%) scale(1.04);
+      border-color: var(--cyan);
+      box-shadow: 0 0 28px rgba(102, 233, 222, 0.12);
+    }
+
+    .node:disabled { cursor: default; }
+
+    .node::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(102, 233, 222, 0.24);
+      border-radius: 50%;
+    }
+
+    .node.active {
+      border-color: var(--lime);
+      box-shadow: 0 0 32px rgba(199, 255, 107, 0.12);
+    }
+
+    .node.active::before {
+      border-color: rgba(199, 255, 107, 0.55);
+      animation: spin 12s linear infinite;
+    }
+
+    .node.overheated {
+      border-color: var(--red);
+      box-shadow: 0 0 32px rgba(255, 101, 122, 0.15);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .node-1 { left: 50%; top: 19%; }
+    .node-2 { left: 23%; top: 49%; }
+    .node-3 { left: 77%; top: 49%; }
+    .node-4 { left: 50%; top: 80%; }
+
+    .node-inner {
+      position: absolute;
+      inset: 24px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      text-align: center;
+    }
+
+    .node-code {
+      color: var(--cyan);
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    .node-name {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .node-power {
+      margin-top: 5px;
+      color: var(--muted);
+      font-family: "Courier New", monospace;
+      font-size: 8px;
+    }
+
+    .link {
+      position: absolute;
+      z-index: 1;
+      height: 1px;
+      left: 50%;
+      top: 50%;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, rgba(102,233,222,.38), rgba(102,233,222,.06));
+    }
+
+    .link-a { width: 150px; transform: rotate(-144deg); }
+    .link-b { width: 150px; transform: rotate(-36deg); }
+    .link-c { width: 150px; transform: rotate(144deg); }
+    .link-d { width: 150px; transform: rotate(36deg); }
+
+    .objective {
+      margin-bottom: 18px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .objective-label {
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: 0.16em;
+    }
+
+    .objective-name {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .objective-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .objective-count {
+      color: var(--lime);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .upgrade {
+      width: 100%;
+      height: 54px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 0 12px;
+      background: #0b171b;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .upgrade:hover:not(:disabled) {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .upgrade:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .upgrade-copy { text-align: left; }
+
+    .upgrade-name {
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .upgrade-cost {
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: "Courier New", monospace;
+      font-size: 8px;
+    }
+
+    .upgrade-key {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--cyan);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+    }
+
+    .start-wrap {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .start {
+      width: 100%;
+      height: 48px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--lime);
+      color: #172016;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(199, 255, 107, 0.1);
+      transition: filter 180ms ease, transform 180ms ease;
+    }
+
+    .start:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .start.running { background: var(--orange); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 20;
+      transform: translate(-50%, 20px);
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0d191c;
+      color: var(--cyan);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 200ms ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 900px) {
+      .shell { width: min(680px, calc(100% - 24px)); }
+      .game { grid-template-columns: 180px 1fr; }
+      .game > .side:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .game > .side:last-child .panel-title { grid-column: 1 / -1; margin-bottom: 4px; }
+      .game > .side:last-child .objective { grid-column: 1 / -1; }
+      .game > .side:last-child .upgrade { margin-top: 0; }
+      .game > .side:last-child .start-wrap { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 620px) {
+      .shell { width: calc(100% - 16px); padding-top: 8px; }
+      .topbar { height: 64px; grid-template-columns: 1fr auto; }
+      .timer { display: none; }
+      .brand-sub { display: none; }
+      .game { grid-template-columns: 1fr; }
+      .game > .side:first-child { order: 2; }
+      .core-panel { min-height: 430px; }
+      .board { min-height: 370px; }
+      .game > .side:last-child { grid-column: auto; order: 3; }
+      .board::before { width: 230px; height: 230px; }
+      .node { width: 92px; height: 92px; }
+      .node-inner { inset: 17px; }
+      .node-name { font-size: 9px; }
+      .link { display: none; }
+      .rank-copy { display: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">OX</div>
+        <div>
+          <div class="brand-name">OVERCLOCK</div>
+          <div class="brand-sub">SYSTEM OPTIMIZER</div>
+        </div>
+      </div>
+      <div class="timer">
+        <div class="timer-label">SHIFT CLOCK</div>
+        <div class="timer-value" id="timer">01:30</div>
+      </div>
+      <div class="rank">
+        <div class="rank-copy">
+          <div class="rank-label">TOTAL SCORE</div>
+          <div class="rank-score" id="score">000000</div>
+        </div>
+        <div class="rank-level" id="rank">A3</div>
+      </div>
+    </header>
 
-  <div class="title">
-    <h1>XCRUSHED TOOLS</h1>
-    <p>No-Root Neon Suite</p>
-  </div>
+    <section class="game">
+      <aside class="panel side">
+        <div class="panel-title">
+          <span>Live telemetry</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="metric">
+          <div class="metric-head"><span class="metric-name">CPU LOAD</span><span class="metric-value" id="cpuValue">42%</span></div>
+          <div class="track"><div class="fill" id="cpuFill"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-head"><span class="metric-name">MEMORY</span><span class="metric-value" id="memoryValue">38%</span></div>
+          <div class="track"><div class="fill" id="memoryFill"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-head"><span class="metric-name">THERMALS</span><span class="metric-value" id="heatValue">29°C</span></div>
+          <div class="track"><div class="fill" id="heatFill"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-head"><span class="metric-name">POWER</span><span class="metric-value" id="powerValue">88%</span></div>
+          <div class="track"><div class="fill" id="powerFill"></div></div>
+        </div>
+      </aside>
 
-  <div class="panel">
-    <div class="row">
-      <div class="label">BOOST FPS<small>Aktifkan boost performa</small></div>
-      <label class="switch">
-        <input type="checkbox" id="toggleBoost" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
+      <section class="panel core-panel">
+        <div class="core-header">
+          <span class="core-title">PROCESSING GRID // 04 NODES</span>
+          <span class="core-status" id="coreStatus">STANDBY</span>
+        </div>
+        <div class="board" id="board">
+          <span class="link link-a"></span><span class="link link-b"></span>
+          <span class="link link-c"></span><span class="link link-d"></span>
+          <button class="node node-1" data-node="0">
+            <span class="node-inner"><span class="node-code">N-01</span><span class="node-name">COMPUTE</span><span class="node-power">64%</span></span>
+          </button>
+          <button class="node node-2" data-node="1">
+            <span class="node-inner"><span class="node-code">N-02</span><span class="node-name">MEMORY</span><span class="node-power">71%</span></span>
+          </button>
+          <button class="node node-3" data-node="2">
+            <span class="node-inner"><span class="node-code">N-03</span><span class="node-name">NETWORK</span><span class="node-power">58%</span></span>
+          </button>
+          <button class="node node-4" data-node="3">
+            <span class="node-inner"><span class="node-code">N-04</span><span class="node-name">THERMAL</span><span class="node-power">82%</span></span>
+          </button>
+        </div>
+      </section>
 
-    <div class="row">
-      <div class="label">FPS TUNING<small>Stabilkan frame rate</small></div>
-      <label class="switch">
-        <input type="checkbox" id="toggleTuning">
-        <span class="slider"></span>
-      </label>
-    </div>
+      <aside class="panel side">
+        <div class="panel-title"><span>Mission control</span></div>
+        <div class="objective">
+          <div class="objective-label">PRIMARY OBJECTIVE</div>
+          <div class="objective-name">Optimize all nodes</div>
+          <div class="objective-progress">
+            <div class="track" style="flex:1"><div class="fill" id="objectiveFill"></div></div>
+            <span class="objective-count" id="objectiveCount">0 / 4</span>
+          </div>
+        </div>
+        <button class="upgrade" data-cost="350" data-key="1" id="boostUpgrade">
+          <span class="upgrade-copy"><span class="upgrade-name">CLOCK BOOST</span><span class="upgrade-cost">350 CR</span></span>
+          <span class="upgrade-key">1</span>
+        </button>
+        <button class="upgrade" data-cost="500" data-key="2" id="coolUpgrade">
+          <span class="upgrade-copy"><span class="upgrade-name">LIQUID COOL</span><span class="upgrade-cost">500 CR</span></span>
+          <span class="upgrade-key">2</span>
+        </button>
+        <div class="start-wrap">
+          <button class="start" id="startButton">START SHIFT</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
 
-    <div class="row">
-      <div class="label">GAME CACHE DELETE<small>Bersihkan cache game</small></div>
-      <label class="switch">
-        <input type="checkbox" id="toggleCache">
-        <span class="slider"></span>
-      </label>
-    </div>
-  </div>
+  <script>
+    const state = {
+      running: false,
+      remaining: 90,
+      score: 0,
+      heat: 29,
+      cpu: 42,
+      memory: 38,
+      power: 88,
+      boosted: false,
+      cooled: false,
+      nodes: [64, 71, 58, 82],
+      optimized: [false, false, false, false]
+    };
 
-  <div class="panel red">
-    <div class="row" style="border-bottom:none;padding-bottom:0;">
-      <div class="label">FPS MONITOR<small>Grafik lonjakan performa</small></div>
-    </div>
+    const $ = (id) => document.getElementById(id);
+    const timer = $('timer');
+    const score = $('score');
+    const startButton = $('startButton');
+    const toast = $('toast');
+    let interval;
+    let toastTimeout;
 
-    <div class="graph-box">
-      <canvas id="fpsCanvas"></canvas>
-    </div>
-
-    <div class="fps-readout">
-      <span class="num" id="fpsNow">--</span>
-      <span class="peak" id="fpsPeak">PEAK: --</span>
-    </div>
-  </div>
-
-  <div class="footer">XCRUSHED • VERO SATELIT • NO ROOT</div>
-</div>
-
-<script>
-const boostEl = document.getElementById('toggleBoost');
-const tuningEl = document.getElementById('toggleTuning');
-const cacheEl = document.getElementById('toggleCache');
-
-const canvas = document.getElementById('fpsCanvas');
-const ctx = canvas.getContext('2d');
-const fpsNow = document.getElementById('fpsNow');
-const fpsPeak = document.getElementById('fpsPeak');
-
-let history = [];
-const MAX_POINTS = 42;
-let peak = 0;
-let tick = 0;
-
-function resizeCanvas() {
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-window.addEventListener('resize', resizeCanvas);
-
-function generateFpsValue() {
-  const boost = boostEl.checked;
-  const tuning = tuningEl.checked;
-
-  let base = 45;
-  if (boost) base += 28;
-  if (tuning) base += 14;
-
-  const isSpike = Math.random() < 0.42;
-  let spike = isSpike ? 25 + Math.random() * 38 : Math.random() * 12 - 4;
-  let val = base + spike + Math.sin(tick * 0.9) * 6;
-
-  if (boost && tuning && isSpike) val = Math.min(120, val + 10);
-
-  tick++;
-  return Math.max(18, Math.min(120, Math.round(val)));
-}
-
-function drawGraph() {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  ctx.clearRect(0, 0, w, h);
-  if (history.length < 2) return;
-
-  const maxVal = 120;
-  const stepX = w / (MAX_POINTS - 1);
-
-  ctx.beginPath();
-  history.forEach((v, i) => {
-    const x = i * stepX;
-    const y = h - (v / maxVal) * (h - 14) - 6;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  const lastX = (history.length - 1) * stepX;
-  ctx.lineTo(lastX, h);
-  ctx.lineTo(0, h);
-  ctx.closePath();
-
-  const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, 'rgba(0, 200, 255, 0.30)');
-  grad.addColorStop(0.55, 'rgba(255, 30, 60, 0.16)');
-  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  ctx.beginPath();
-  history.forEach((v, i) => {
-    const x = i * stepX;
-    const y = h - (v / maxVal) * (h - 14) - 6;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.strokeStyle = '#00c8ff';
-  ctx.lineWidth = 2;
-  ctx.shadowColor = 'rgba(0, 200, 255, 0.9)';
-  ctx.shadowBlur = 12;
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  history.forEach((v, i) => {
-    if (v >= 95) {
-      const x = i * stepX;
-      const y = h - (v / maxVal) * (h - 14) - 6;
-      ctx.beginPath();
-      ctx.arc(x, y, 3, 0, Math.PI * 2);
-      ctx.fillStyle = '#ff1e3c';
-      ctx.shadowColor = 'rgba(255, 30, 60, 0.95)';
-      ctx.shadowBlur = 14;
-      ctx.fill();
-      ctx.shadowBlur = 0;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 1600);
     }
-  });
-}
 
-function loop() {
-  const val = generateFpsValue();
-  history.push(val);
-  if (history.length > MAX_POINTS) history.shift();
+    function setMetric(name, value, suffix) {
+      $(name + 'Value').textContent = value + suffix;
+      const fill = $(name + 'Fill');
+      const percent = name === 'heat' ? Math.min(value / 100 * 100, 100) : value;
+      fill.style.width = percent + '%';
+      fill.classList.toggle('warning', percent >= 65);
+      fill.classList.toggle('danger', percent >= 82);
+    }
 
-  if (val > peak) peak = val;
-  if (peak > 0 && tick % 60 === 0) peak = Math.max(peak - 2, val);
+    function update() {
+      setMetric('cpu', Math.round(state.cpu), '%');
+      setMetric('memory', Math.round(state.memory), '%');
+      setMetric('heat', Math.round(state.heat), '°C');
+      setMetric('power', Math.round(state.power), '%');
+      score.textContent = String(Math.round(state.score)).padStart(6, '0');
 
-  fpsNow.textContent = val + ' FPS';
-  fpsPeak.textContent = 'PEAK: ' + peak;
+      const minutes = Math.floor(state.remaining / 60);
+      const seconds = state.remaining % 60;
+      timer.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
 
-  drawGraph();
-}
+      const count = state.optimized.filter(Boolean).length;
+      $('objectiveCount').textContent = count + ' / 4';
+      $('objectiveFill').style.width = (count * 25) + '%';
 
-cacheEl.addEventListener('change', () => {
-  if (cacheEl.checked) {
-    history = [];
-    peak = 0;
-    fpsNow.textContent = 'CLEARED';
-    fpsPeak.textContent = 'PEAK: 0';
-    setTimeout(() => { cacheEl.checked = false; }, 1200);
-  }
-});
+      document.querySelectorAll('.node').forEach((node, index) => {
+        node.classList.toggle('active', state.optimized[index]);
+        node.classList.toggle('overheated', state.nodes[index] > 90);
+        node.querySelector('.node-power').textContent = Math.round(state.nodes[index]) + '%';
+        node.disabled = !state.running;
+      });
 
-resizeCanvas();
-history = Array.from({ length: MAX_POINTS }, () => generateFpsValue());
-setInterval(loop, 420);
-</script>
+      $('rank').textContent = state.score >= 5000 ? 'S1' : state.score >= 2600 ? 'A1' : state.score >= 1200 ? 'A2' : 'A3';
+    }
+
+    function endShift(won) {
+      state.running = false;
+      clearInterval(interval);
+      startButton.classList.remove('running');
+      startButton.textContent = won ? 'SHIFT COMPLETE' : 'RETRY SHIFT';
+      $('coreStatus').textContent = won ? 'SYSTEM OPTIMAL' : 'SHIFT ENDED';
+      if (won) showToast('OBJECTIVE COMPLETE  +' + state.score + ' CR');
+      else showToast('SHIFT FAILED — RETRY');
+      update();
+    }
+
+    function startShift() {
+      if (state.running) return;
+      state.running = true;
+      state.remaining = 90;
+      state.score = 0;
+      state.heat = 29;
+      state.cpu = 42;
+      state.memory = 38;
+      state.power = 88;
+      state.nodes = [64, 71, 58, 82];
+      state.optimized = [false, false, false, false];
+      state.boosted = false;
+      state.cooled = false;
+      startButton.classList.add('running');
+      startButton.textContent = 'SHIFT ACTIVE';
+      $('coreStatus').textContent = 'LIVE PROCESS';
+      showToast('SHIFT INITIALIZED');
+      update();
+
+      clearInterval(interval);
+      interval = setInterval(() => {
+        state.remaining--;
+        state.heat += 0.08 + (state.nodes.reduce((a, b) => a + b, 0) / 900);
+        state.cpu = 38 + Math.random() * 28;
+        state.memory = 35 + Math.random() * 20;
+        state.power = Math.max(20, state.power - 0.06);
+        state.nodes = state.nodes.map((node, i) => {
+          if (state.optimized[i]) return Math.max(24, node - 0.18);
+          return Math.min(98, node + (state.running ? 0.12 : 0));
+        });
+
+        if (state.heat > 88) {
+          state.score = Math.max(0, state.score - 10);
+          state.nodes = state.nodes.map(node => Math.min(98, node + 1));
+        }
+        if (state.remaining <= 0) endShift(state.optimized.every(Boolean));
+        update();
+      }, 1000);
+    }
+
+    document.querySelectorAll('.node').forEach((node, index) => {
+      node.addEventListener('click', () => {
+        if (!state.running || state.optimized[index]) return;
+        state.optimized[index] = true;
+        state.nodes[index] = Math.max(20, state.nodes[index] - 30);
+        state.heat = Math.max(18, state.heat - 4);
+        state.score += state.boosted ? 420 : 300;
+        state.power = Math.max(15, state.power - 3);
+        showToast('NODE ' + String(index + 1).padStart(2, '0') + ' OPTIMIZED');
+        if (state.optimized.every(Boolean)) endShift(true);
+        update();
+      });
+    });
+
+    function buyUpgrade(button) {
+      if (!state.running) {
+        showToast('START A SHIFT FIRST');
+        return;
+      }
+      const cost = Number(button.dataset.cost);
+      if (state.score < cost) {
+        showToast('INSUFFICIENT CREDIT');
+        return;
+      }
+      state.score -= cost;
+      if (button.id === 'boostUpgrade' && !state.boosted) {
+        state.boosted = true;
+        state.score += 80;
+        showToast('CLOCK BOOST ONLINE');
+      } else if (button.id === 'coolUpgrade' && !state.cooled) {
+        state.cooled = true;
+        state.heat = Math.max(18, state.heat - 18);
+        showToast('THERMALS REDUCED');
+      } else {
+        state.score += cost;
+        showToast('UPGRADE ALREADY ACTIVE');
+        update();
+        return;
+      }
+      button.disabled = true;
+      update();
+    }
+
+    $('boostUpgrade').addEventListener('click', (event) => buyUpgrade(event.currentTarget));
+    $('coolUpgrade').addEventListener('click', (event) => buyUpgrade(event.currentTarget));
+    startButton.addEventListener('click', startShift);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '1') buyUpgrade($('boostUpgrade'));
+      if (event.key === '2') buyUpgrade($('coolUpgrade'));
+    });
+
+    update();
+  </script>
 </body>
 </html>
-
-
-{input} < {output} = settings;inject
-
-#!/usr/bin/env python3
-# XCRUSHED TOOLS - Logic Only (No-Root via ADB/Shizuku)
-# VERO SATELIT
-
-import subprocess
-import random
-
-state = {
-    "boost": False,
-    "tuning": False,
-    "cache_deleted": False,
-}
-
-
-def run_adb(cmd: str) -> str:
-    try:
-        res = subprocess.run(
-            ["adb", "shell", cmd],
-            capture_output=True, text=True, timeout=8
-        )
-        return (res.stdout or res.stderr).strip()
-    except FileNotFoundError:
-        return "ADB_NOT_FOUND"
-    except Exception as e:
-        return f"ERROR:{e}"
-
-
-def set_boost(enabled: bool) -> str:
-    if enabled:
-        cmd = (
-            "settings put global window_animation_scale 0.5; "
-            "settings put global transition_animation_scale 0.5; "
-            "settings put global animator_duration_scale 0.5; "
-            "settings put global activity_manager_constants max_cached_processes=2; "
-            "settings put secure game_mode 1"
-        )
-    else:
-        cmd = (
-            "settings put global window_animation_scale 1; "
-            "settings put global transition_animation_scale 1; "
-            "settings put global animator_duration_scale 1; "
-            "settings delete global activity_manager_constants"
-        )
-    out = run_adb(cmd)
-    state["boost"] = enabled
-    return f"BOOST_FPS={'ON' if enabled else 'OFF'} {out}"
-
-
-def set_tuning(enabled: bool) -> str:
-    if enabled:
-        cmd = (
-            "settings put system peak_refresh_rate 120; "
-            "settings put system min_refresh_rate 120; "
-            "settings put global game_mode 1"
-        )
-    else:
-        cmd = (
-            "settings delete system peak_refresh_rate; "
-            "settings delete system min_refresh_rate"
-        )
-    out = run_adb(cmd)
-    state["tuning"] = enabled
-    return f"FPS_TUNING={'ON' if enabled else 'OFF'} {out}"
-
-
-def delete_cache() -> str:
-    targets = [
-        "/storage/emulated/0/Android/data/com.dts.freefireth/cache",
-        "/storage/emulated/0/Android/data/com.dts.freefiremax/cache",
-    ]
-    cmd = "; ".join(f'rm -rf "{p}"' for p in targets)
-    out = run_adb(cmd)
-    state["cache_deleted"] = True
-    return f"GAME_CACHE_DELETE=OK {out}"
-
-
-def get_fps_sample() -> int:
-    base = 45
-    if state["boost"]:
-        base += 28
-    if state["tuning"]:
-        base += 14
-    is_spike = random.random() < 0.42
-    spike = (25 + random.random() * 38) if is_spike else (random.random() * 12 - 4)
-    val = base + spike + (random.uniform(-1, 1) * 6)
-    if state["boost"] and state["tuning"] and is_spike:
-        val += 10
-    return max(18, min(120, int(round(val))))
