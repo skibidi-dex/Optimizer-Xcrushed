@@ -1,89 +1,399 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game Optimizer No-Root</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XCRUSHED TOOLS</title>
+<style>
+  :root {
+    --bg: #05060a;
+    --panel: #0b0d14;
+    --red: #ff1e3c;
+    --blue: #00c8ff;
+    --red-glow: rgba(255, 30, 60, 0.55);
+    --blue-glow: rgba(0, 200, 255, 0.55);
+    --text: #e8f4ff;
+    --muted: #6b7a90;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #0d1524 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px 14px 40px;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(255,30,60,.16), transparent 45%),
+      radial-gradient(circle at 10% 80%, rgba(0,200,255,.16), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .title {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .title h1 {
+    font-size: 22px;
+    letter-spacing: 2.5px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 22px rgba(255,30,60,.35);
+  }
+
+  .title p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.8px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .panel {
+    background: linear-gradient(180deg, #0c111b, #080b12);
+    border: 1px solid rgba(0, 200, 255, 0.22);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow:
+      0 0 18px rgba(0,200,255,.08),
+      inset 0 0 22px rgba(0,200,255,.04);
+  }
+
+  .panel.red {
+    border-color: rgba(255, 30, 60, 0.32);
+    box-shadow:
+      0 0 18px rgba(255,30,60,.12),
+      inset 0 0 22px rgba(255,30,60,.05);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 4px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+
+  .row:last-child { border-bottom: none; }
+
+  .label {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: .6px;
+  }
+
+  .label small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: .3px;
+    margin-top: 2px;
+  }
+
+  .switch {
+    position: relative;
+    width: 58px;
+    height: 28px;
+    flex: 0 0 auto;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #131a26;
+    border: 1px solid #2a3648;
+    border-radius: 999px;
+    transition: .25s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    top: 3px;
+    background: #3a4759;
+    border-radius: 50%;
+    transition: .25s;
+  }
+
+  .switch input:checked + .slider {
+    background: linear-gradient(90deg, rgba(255,30,60,.35), rgba(0,200,255,.35));
+    border-color: var(--blue);
+    box-shadow: 0 0 14px var(--blue-glow), 0 0 6px var(--red-glow);
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(30px);
+    background: linear-gradient(135deg, var(--red), var(--blue));
+    box-shadow: 0 0 10px var(--blue-glow);
+  }
+
+  .graph-box {
+    position: relative;
+    height: 190px;
+    background: #04070d;
+    border: 1px solid rgba(0,200,255,.18);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .graph-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(0,200,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,30,60,.05) 1px, transparent 1px);
+    background-size: 100% 38px, 38px 100%;
+    pointer-events: none;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .fps-readout {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+  }
+
+  .fps-readout .num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--blue);
+    text-shadow: 0 0 14px var(--blue-glow);
+  }
+
+  .fps-readout .peak {
+    font-size: 12px;
+    color: var(--red);
+    text-shadow: 0 0 10px var(--red-glow);
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 16px;
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>⚡ Game Optimizer</h1>
-      <p>Rekomendasi setting game & HP tanpa root</p>
-    </header>
+<div class="wrap">
 
-    <section class="card">
-      <h2>1. Profil Perangkat</h2>
-      <label>Kelas HP:</label>
-      <select id="deviceClass">
-        <option value="low">Low-End (RAM ≤ 3GB)</option>
-        <option value="mid" selected>Mid-End (RAM 4–6GB)</option>
-        <option value="high">High-End (RAM 8GB+)</option>
-      </select>
-      <label style="margin-top:12px;">Chipset:</label>
-      <select id="chipset">
-        <option value="snapdragon">Snapdragon</option>
-        <option value="dimensity">MediaTek Dimensity</option>
-        <option value="helio">MediaTek Helio</option>
-        <option value="exynos">Exynos</option>
-        <option value="kirin">Kirin</option>
-      </select>
-    </section>
-
-    <section class="card">
-      <h2>2. Target Game</h2>
-      <select id="gameTarget">
-        <option value="freefire">Free Fire</option>
-        <option value="pubgm">PUBG Mobile</option>
-        <option value="mlbb">Mobile Legends</option>
-        <option value="codm">Call of Duty Mobile</option>
-        <option value="genshin">Genshin Impact</option>
-      </select>
-    </section>
-
-    <section class="card">
-      <h2>3. Prioritas</h2>
-      <select id="priority">
-        <option value="fps">FPS / Respons Cepat</option>
-        <option value="balanced" selected>Seimbang</option>
-        <option value="graphics">Grafis Maksimal</option>
-      </select>
-    </section>
-
-    <button id="generateBtn">Generate Optimasi</button>
-
-    <section id="result" class="card result hidden">
-      <h2>Rekomendasi Pengaturan</h2>
-      <div id="resultContent"></div>
-      <button id="copyBtn" class="copy-btn">📋 Copy Rekomendasi</button>
-    </section>
-
-    <section class="card">
-      <h2>Checklist Developer Options (No-Root)</h2>
-      <ul class="checklist">
-        <li>✔️ Window animation scale → 0.5x</li>
-        <li>✔️ Transition animation scale → 0.5x</li>
-        <li>✔️ Animator duration scale → 0.5x</li>
-        <li>✔️ Force GPU rendering → ON</li>
-        <li>✔️ Force 4x MSAA → ON (khusus GPU kuat)</li>
-        <li>✔️ Background process limit → 2 / 3 process</li>
-        <li>✔️ Don't keep activities → OFF</li>
-      </ul>
-      <p class="note">Aktifkan Developer Options: Settings → About Phone → tap Build Number 7x.</p>
-    </section>
-
-    <section class="card">
-      <h2>Aplikasi Pendukung No-Root</h2>
-      <ul class="checklist">
-        <li>🔹 Shizuku (akses ADB tanpa PC)</li>
-        <li>🔹 Game Turbo / Game Mode bawaan HP</li>
-        <li>🔹 SD Maid (bersih cache)</li>
-        <li>🔹 Greenify (hemat RAM)</li>
-        <li>🔹 Game Booster (mode performa)</li>
-      </ul>
-    </section>
+  <div class="title">
+    <h1>XCRUSHED TOOLS</h1>
+    <p>No-Root Neon Suite</p>
   </div>
-  <script src="script.js"></script>
+
+  <div class="panel">
+    <div class="row">
+      <div class="label">BOOST FPS<small>Aktifkan boost performa</small></div>
+      <label class="switch">
+        <input type="checkbox" id="toggleBoost" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div class="label">FPS TUNING<small>Stabilkan frame rate</small></div>
+      <label class="switch">
+        <input type="checkbox" id="toggleTuning">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div class="label">GAME CACHE DELETE<small>Bersihkan cache game</small></div>
+      <label class="switch">
+        <input type="checkbox" id="toggleCache">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="panel red">
+    <div class="row" style="border-bottom:none;padding-bottom:0;">
+      <div class="label">FPS MONITOR<small>Grafik lonjakan performa</small></div>
+    </div>
+
+    <div class="graph-box">
+      <canvas id="fpsCanvas"></canvas>
+    </div>
+
+    <div class="fps-readout">
+      <span class="num" id="fpsNow">--</span>
+      <span class="peak" id="fpsPeak">PEAK: --</span>
+    </div>
+  </div>
+
+  <div class="footer">XCRUSHED • VERO SATELIT • NO ROOT</div>
+</div>
+
+<script>
+const boostEl = document.getElementById('toggleBoost');
+const tuningEl = document.getElementById('toggleTuning');
+const cacheEl = document.getElementById('toggleCache');
+
+const canvas = document.getElementById('fpsCanvas');
+const ctx = canvas.getContext('2d');
+const fpsNow = document.getElementById('fpsNow');
+const fpsPeak = document.getElementById('fpsPeak');
+
+let history = [];
+const MAX_POINTS = 42;
+let peak = 0;
+let tick = 0;
+
+function resizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeCanvas);
+
+function generateFpsValue() {
+  const boost = boostEl.checked;
+  const tuning = tuningEl.checked;
+
+  let base = 45;
+  if (boost) base += 28;
+  if (tuning) base += 14;
+
+  const isSpike = Math.random() < 0.42;
+  let spike = isSpike ? 25 + Math.random() * 38 : Math.random() * 12 - 4;
+  let val = base + spike + Math.sin(tick * 0.9) * 6;
+
+  if (boost && tuning && isSpike) val = Math.min(120, val + 10);
+
+  tick++;
+  return Math.max(18, Math.min(120, Math.round(val)));
+}
+
+function drawGraph() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  if (history.length < 2) return;
+
+  const maxVal = 120;
+  const stepX = w / (MAX_POINTS - 1);
+
+  ctx.beginPath();
+  history.forEach((v, i) => {
+    const x = i * stepX;
+    const y = h - (v / maxVal) * (h - 14) - 6;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  const lastX = (history.length - 1) * stepX;
+  ctx.lineTo(lastX, h);
+  ctx.lineTo(0, h);
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, 'rgba(0, 200, 255, 0.30)');
+  grad.addColorStop(0.55, 'rgba(255, 30, 60, 0.16)');
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.beginPath();
+  history.forEach((v, i) => {
+    const x = i * stepX;
+    const y = h - (v / maxVal) * (h - 14) - 6;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#00c8ff';
+  ctx.lineWidth = 2;
+  ctx.shadowColor = 'rgba(0, 200, 255, 0.9)';
+  ctx.shadowBlur = 12;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  history.forEach((v, i) => {
+    if (v >= 95) {
+      const x = i * stepX;
+      const y = h - (v / maxVal) * (h - 14) - 6;
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#ff1e3c';
+      ctx.shadowColor = 'rgba(255, 30, 60, 0.95)';
+      ctx.shadowBlur = 14;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  });
+}
+
+function loop() {
+  const val = generateFpsValue();
+  history.push(val);
+  if (history.length > MAX_POINTS) history.shift();
+
+  if (val > peak) peak = val;
+  if (peak > 0 && tick % 60 === 0) peak = Math.max(peak - 2, val);
+
+  fpsNow.textContent = val + ' FPS';
+  fpsPeak.textContent = 'PEAK: ' + peak;
+
+  drawGraph();
+}
+
+cacheEl.addEventListener('change', () => {
+  if (cacheEl.checked) {
+    history = [];
+    peak = 0;
+    fpsNow.textContent = 'CLEARED';
+    fpsPeak.textContent = 'PEAK: 0';
+    setTimeout(() => { cacheEl.checked = false; }, 1200);
+  }
+});
+
+resizeCanvas();
+history = Array.from({ length: MAX_POINTS }, () => generateFpsValue());
+setInterval(loop, 420);
+</script>
 </body>
 </html>
